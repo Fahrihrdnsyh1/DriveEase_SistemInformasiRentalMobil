@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe 04 — Manajemen RBAC Dinamis | DriveEase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #FFFFFF;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .wf-canvas {
+      width: 1280px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 2px solid #000000;
+    }
+
+    .wf-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 14px;
+      border-bottom: 1px solid #000000;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 720px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      border-right: 2px solid #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar-brand {
+      padding: 18px 18px 16px;
+      border-bottom: 2px solid #000000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .logo-box {
+      width: 30px;
+      height: 30px;
+      border: 2px solid #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-section-label {
+      padding: 14px 18px 6px;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      padding: 11px 18px;
+      border-bottom: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .nav-item.active {
+      background: #000000;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-perm {
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      border: 1px solid currentColor;
+      padding: 1px 4px;
+    }
+
+    .sidebar-footer {
+      border-top: 2px solid #000000;
+      padding: 14px 18px;
+      font-size: 12px;
+    }
+
+    /* Main Content */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      padding: 14px 26px;
+      border-bottom: 2px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar h1 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .topbar-sub {
+      font-size: 11px;
+      font-family: "Courier New", monospace;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid #000000;
+      padding: 2px 7px;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-solid {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .btn-solid {
+      background: #000000;
+      color: #FFFFFF;
+      border: 1.5px solid #000000;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px solid #000000;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* RBAC Split Layout */
+    .rbac-layout {
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .box {
+      border: 2px solid #000000;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .box-header {
+      padding: 12px 14px;
+      border-bottom: 2px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    /* Role List (Left) */
+    .role-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .role-card {
+      border: 1.5px solid #000000;
+      padding: 12px;
+      cursor: pointer;
+      background: #FFFFFF;
+      color: #000000;
+      text-align: left;
+      width: 100%;
+    }
+
+    .role-card.active {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .role-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .role-card-desc {
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .role-card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      border-top: 1px dashed currentColor;
+      padding-top: 6px;
+    }
+
+    .lockout-note {
+      margin: auto 12px 12px;
+      border: 1.5px dashed #000000;
+      padding: 10px;
+      font-size: 11px;
+    }
+
+    /* Permission Matrix (Right) */
+    .matrix-toolbar {
+      padding: 10px 16px;
+      border-bottom: 1.5px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .matrix-body {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .module-group {
+      border: 1.5px solid #000000;
+    }
+
+    .module-group.full-span {
+      grid-column: span 2;
+    }
+
+    .module-title {
+      padding: 7px 10px;
+      border-bottom: 1.5px solid #000000;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .perm-list {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .perm-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #000000;
+    }
+
+    .perm-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .perm-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: #000000;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .perm-slug {
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .perm-desc {
+      font-size: 11px;
+    }
+
+    .demo-tag {
+      display: inline-block;
+      border: 1px dashed #000000;
+      padding: 0 5px;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      margin-left: 4px;
+    }
+
+    .matrix-footer {
+      margin-top: auto;
+      padding: 12px 16px;
+      border-top: 2px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wf-canvas">
+    <!-- Top Wireframe Label -->
+    <div class="wf-meta-bar">
+      <span>WIREFRAME 04 / 04 — MANAJEMEN RBAC DINAMIS (SUPER ADMIN)</span>
+      <span>DRIVEEASE | LOW-FIDELITY MONOKROM | DESKTOP 1280PX</span>
+    </div>
+
+    <div class="app-shell">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar-brand">
+            <div class="logo-box">DE</div>
+            <span>DRIVEEASE</span>
+          </div>
+
+          <div class="nav-section-label">Navigasi RBAC Dinamis</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <span>Dashboard</span>
+              <span class="nav-perm">ringkasan</span>
+            </li>
+            <li class="nav-item">
+              <span>Kategori Mobil</span>
+              <span class="nav-perm">cat.manage</span>
+            </li>
+            <li class="nav-item">
+              <span>Armada Mobil</span>
+              <span class="nav-perm">cars.*</span>
+            </li>
+            <li class="nav-item">
+              <span>Transaksi Sewa</span>
+              <span class="nav-perm">rent.all</span>
+            </li>
+            <li class="nav-item">
+              <span>Pengguna</span>
+              <span class="nav-perm">usr.manage</span>
+            </li>
+            <li class="nav-item active">
+              <span>Manajemen RBAC</span>
+              <span class="nav-perm">rbac.manage</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <div style="font-weight: 700; margin-bottom: 2px;">Admin Utama</div>
+          <div style="margin-bottom: 10px;">
+            <span class="badge badge-solid">Super Admin</span>
+          </div>
+          <button type="button" class="btn-outline" style="width: 100%;">Keluar (Logout)</button>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-area">
+        <header class="topbar">
+          <div>
+            <h1>Manajemen Role &amp; Hak Akses Dinamis (RBAC)</h1>
+            <div class="topbar-sub">Modul B • Middleware: permission:rbac.manage • Sinkronisasi tabel role_permissions</div>
+          </div>
+          <button type="button" class="btn-solid">+ Tambah Role Baru</button>
+        </header>
+
+        <main class="rbac-layout">
+          <!-- Left Panel: Role Selector -->
+          <section class="box">
+            <div class="box-header">
+              <span>Daftar Role (3)</span>
+              <span style="font-family: 'Courier New', monospace; font-size: 10px;">PILIH ROLE</span>
+            </div>
+
+            <div class="role-list">
+              <button type="button" id="role-super_admin" class="role-card" onclick="selectRole('super_admin')">
+                <div class="role-card-top">
+                  <span>Super Admin</span>
+                  <span>11 / 11</span>
+                </div>
+                <div class="role-card-desc">Akses penuh seluruh sistem, pengguna, dan pengaturan RBAC.</div>
+                <div class="role-card-actions">
+                  <span>[LOCKED]</span>
+                  <span>Edit</span>
+                </div>
+              </button>
+
+              <button type="button" id="role-staff_rental" class="role-card active" onclick="selectRole('staff_rental')">
+                <div class="role-card-top">
+                  <span>Staff Rental</span>
+                  <span>7 / 11</span>
+                </div>
+                <div class="role-card-desc">Kelola kategori, armada, serta verifikasi &amp; pengembalian sewa.</div>
+                <div class="role-card-actions">
+                  <span>AKTIF DIPILIH</span>
+                  <span>Edit | Hapus</span>
+                </div>
+              </button>
+
+              <button type="button" id="role-customer" class="role-card" onclick="selectRole('customer')">
+                <div class="role-card-top">
+                  <span>Customer</span>
+                  <span>3 / 11</span>
+                </div>
+                <div class="role-card-desc">Lihat katalog mobil, buat pesanan sewa, &amp; lihat riwayat pribadi.</div>
+                <div class="role-card-actions">
+                  <span>DEFAULT SIGNUP</span>
+                  <span>Edit | Hapus</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="lockout-note">
+              <strong>Proteksi Lockout (PRD):</strong><br />
+              Role <code>Super Admin</code> tidak dapat dihapus dan izin <code>rbac.manage</code> milik Super Admin tidak dapat dicabut.
+            </div>
+          </section>
+
+          <!-- Right Panel: 11 Permissions Matrix Grouped by Module -->
+          <section class="box">
+            <div class="box-header">
+              <span id="matrix-heading">Matriks Permission — Role: Staff Rental</span>
+              <span style="font-family: 'Courier New', monospace; font-size: 10px;">11 PERMISSION / 5 MODUL</span>
+            </div>
+
+            <div class="matrix-toolbar">
+              <span>Centang izin yang diizinkan untuk role terpilih, lalu simpan sinkronisasi ke database.</span>
+              <span id="checked-count" class="badge">7 / 11 AKTIF</span>
+            </div>
+
+            <div class="matrix-body">
+              <!-- Modul 1: Kategori (1 permission) -->
+              <div class="module-group">
+                <div class="module-title">
+                  <span>Modul: Kategori</span>
+                  <span>1 Izin</span>
+                </div>
+                <div class="perm-list">
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="categories.manage" checked onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">categories.manage</div>
+                      <div class="perm-desc">CRUD kategori mobil</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Modul 4: Pengguna (1 permission) -->
+              <div class="module-group">
+                <div class="module-title">
+                  <span>Modul: Pengguna</span>
+                  <span>1 Izin</span>
+                </div>
+                <div class="perm-list">
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="users.manage" onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">users.manage</div>
+                      <div class="perm-desc">CRUD akun pengguna &amp; penetapan role</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Modul 2: Armada (4 permissions) -->
+              <div class="module-group">
+                <div class="module-title">
+                  <span>Modul: Armada</span>
+                  <span>4 Izin</span>
+                </div>
+                <div class="perm-list">
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="cars.read" checked onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">cars.read</div>
+                      <div class="perm-desc">Lihat katalog &amp; detail mobil</div>
+                    </div>
+                  </label>
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="cars.create" checked onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">cars.create</div>
+                      <div class="perm-desc">Tambah unit mobil baru</div>
+                    </div>
+                  </label>
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="cars.update" checked onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">cars.update</div>
+                      <div class="perm-desc">Edit detail, tarif, status mobil</div>
+                    </div>
+                  </label>
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="cars.delete" onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">cars.delete <span class="demo-tag">DEMO RBAC</span></div>
+                      <div class="perm-desc">Hapus unit mobil (nonaktif default Staff)</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Modul 3: Transaksi (4 permissions) -->
+              <div class="module-group">
+                <div class="module-title">
+                  <span>Modul: Transaksi</span>
+                  <span>4 Izin</span>
+                </div>
+                <div class="perm-list">
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="rentals.create" checked onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">rentals.create</div>
+                      <div class="perm-desc">Buat pesanan sewa &amp; upload bukti bayar</div>
+                    </div>
+                  </label>
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="rentals.read_own" checked onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">rentals.read_own</div>
+                      <div class="perm-desc">Lihat riwayat sewa pribadi</div>
+                    </div>
+                  </label>
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="rentals.manage_all" checked onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">rentals.manage_all</div>
+                      <div class="perm-desc">Lihat semua sewa, verifikasi &amp; pengembalian</div>
+                    </div>
+                  </label>
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="rentals.delete" onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">rentals.delete</div>
+                      <div class="perm-desc">Hapus data transaksi</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Modul 5: RBAC (1 permission) -->
+              <div class="module-group full-span">
+                <div class="module-title">
+                  <span>Modul: RBAC</span>
+                  <span>1 Izin</span>
+                </div>
+                <div class="perm-list">
+                  <label class="perm-item">
+                    <input type="checkbox" data-slug="rbac.manage" onchange="updateCount()" />
+                    <div>
+                      <div class="perm-slug">rbac.manage</div>
+                      <div class="perm-desc">Kelola Role &amp; centang Permission dinamis (terkunci aktif pada role Super Admin)</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="matrix-footer">
+              <span style="font-size: 11px;">Perubahan langsung berlaku pada middleware route &amp; tampilan menu Blade.</span>
+              <button type="button" class="btn-solid">Simpan Hak Akses</button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROLE_MATRIX = {
+      super_admin: {
+        label: 'Super Admin',
+        perms: [
+          'categories.manage', 'cars.read', 'cars.create', 'cars.update', 'cars.delete',
+          'rentals.create', 'rentals.read_own', 'rentals.manage_all', 'rentals.delete',
+          'users.manage', 'rbac.manage'
+        ]
+      },
+      staff_rental: {
+        label: 'Staff Rental',
+        perms: [
+          'categories.manage', 'cars.read', 'cars.create', 'cars.update',
+          'rentals.create', 'rentals.read_own', 'rentals.manage_all'
+        ]
+      },
+      customer: {
+        label: 'Customer',
+        perms: ['cars.read', 'rentals.create', 'rentals.read_own']
+      }
+    };
+
+    function selectRole(roleKey) {
+      ['super_admin', 'staff_rental', 'customer'].forEach((key) => {
+        document.getElementById('role-' + key).classList.toggle('active', key === roleKey);
+      });
+
+      const cfg = ROLE_MATRIX[roleKey];
+      document.getElementById('matrix-heading').textContent = 'Matriks Permission — Role: ' + cfg.label;
+
+      document.querySelectorAll('input[data-slug]').forEach((cb) => {
+        const slug = cb.getAttribute('data-slug');
+        cb.checked = cfg.perms.includes(slug);
+        cb.disabled = (roleKey === 'super_admin' && slug === 'rbac.manage');
+      });
+
+      updateCount();
+    }
+
+    function updateCount() {
+      const boxes = document.querySelectorAll('input[data-slug]');
+      const checked = Array.from(boxes).filter((b) => b.checked).length;
+      document.getElementById('checked-count').textContent = checked + ' / ' + boxes.length + ' AKTIF';
+    }
+  </script>
+</body>
+</html>

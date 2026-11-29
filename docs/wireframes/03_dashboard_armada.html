@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe 03 — Dashboard &amp; CRUD Armada Mobil | DriveEase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #FFFFFF;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .wf-canvas {
+      width: 1280px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 2px solid #000000;
+    }
+
+    .wf-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 14px;
+      border-bottom: 1px solid #000000;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 700px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      border-right: 2px solid #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar-brand {
+      padding: 18px 18px 16px;
+      border-bottom: 2px solid #000000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .logo-box {
+      width: 30px;
+      height: 30px;
+      border: 2px solid #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-section-label {
+      padding: 14px 18px 6px;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      padding: 11px 18px;
+      border-bottom: 1px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .nav-item.active {
+      background: #000000;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-perm {
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      border: 1px solid currentColor;
+      padding: 1px 4px;
+    }
+
+    .sidebar-footer {
+      border-top: 2px solid #000000;
+      padding: 14px 18px;
+      font-size: 12px;
+    }
+
+    .sidebar-user {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      padding: 14px 26px;
+      border-bottom: 2px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar h1 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .topbar-sub {
+      font-size: 11px;
+      font-family: "Courier New", monospace;
+    }
+
+    .content {
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    /* 4 Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      border: 2px solid #000000;
+      padding: 14px 16px;
+      background: #FFFFFF;
+    }
+
+    .stat-label {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-meta {
+      font-size: 11px;
+      border-top: 1px dashed #000000;
+      padding-top: 6px;
+    }
+
+    /* CRUD Armada Panel */
+    .panel {
+      border: 2px solid #000000;
+      background: #FFFFFF;
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      border-bottom: 2px solid #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .btn-solid {
+      background: #000000;
+      color: #FFFFFF;
+      border: 1.5px solid #000000;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px solid #000000;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-dashed {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px dashed #000000;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toolbar: Search + Filters */
+    .toolbar {
+      padding: 12px 18px;
+      border-bottom: 1.5px solid #000000;
+      display: grid;
+      grid-template-columns: 1fr 170px 160px 100px;
+      gap: 10px;
+    }
+
+    .input-box,
+    .select-box {
+      border: 1.5px solid #000000;
+      background: #FFFFFF;
+      color: #000000;
+      padding: 7px 10px;
+      font-size: 12px;
+      width: 100%;
+    }
+
+    /* Data Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid #000000;
+      border-right: 1px solid #000000;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+
+    thead th {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #000000;
+      background: #FFFFFF;
+    }
+
+    .thumb-x {
+      width: 62px;
+      height: 40px;
+      border: 1.5px solid #000000;
+      position: relative;
+      background: #FFFFFF;
+    }
+
+    .thumb-x svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid #000000;
+      padding: 2px 7px;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-solid {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .badge-dashed {
+      border-style: dashed;
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+    }
+
+    .panel-footer {
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-family: "Courier New", monospace;
+    }
+
+    .pagination {
+      display: flex;
+      gap: 4px;
+    }
+
+    .page-btn {
+      border: 1px solid #000000;
+      padding: 3px 8px;
+      font-weight: 700;
+    }
+
+    .page-btn.active {
+      background: #000000;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="wf-canvas">
+    <!-- Top Wireframe Label -->
+    <div class="wf-meta-bar">
+      <span>WIREFRAME 03 / 04 — DASHBOARD &amp; CRUD ARMADA MOBIL</span>
+      <span>DRIVEEASE | LOW-FIDELITY MONOKROM | DESKTOP 1280PX</span>
+    </div>
+
+    <div class="app-shell">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar-brand">
+            <div class="logo-box">DE</div>
+            <span>DRIVEEASE</span>
+          </div>
+
+          <div class="nav-section-label">Navigasi RBAC Dinamis</div>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <span>Dashboard</span>
+              <span class="nav-perm">ringkasan</span>
+            </li>
+            <li class="nav-item">
+              <span>Kategori Mobil</span>
+              <span class="nav-perm">cat.manage</span>
+            </li>
+            <li class="nav-item active">
+              <span>Armada Mobil</span>
+              <span class="nav-perm">cars.*</span>
+            </li>
+            <li class="nav-item">
+              <span>Transaksi Sewa</span>
+              <span class="nav-perm">rent.all</span>
+            </li>
+            <li class="nav-item">
+              <span>Pengguna</span>
+              <span class="nav-perm">usr.manage</span>
+            </li>
+            <li class="nav-item">
+              <span>Manajemen RBAC</span>
+              <span class="nav-perm">rbac.manage</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-user">Admin Utama</div>
+          <div style="margin-bottom: 10px;">
+            <span class="badge badge-solid">Super Admin</span>
+          </div>
+          <button type="button" class="btn-outline" style="width: 100%;">Keluar (Logout)</button>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <div class="main-area">
+        <header class="topbar">
+          <div>
+            <h1>Dashboard &amp; Manajemen Armada Mobil</h1>
+            <div class="topbar-sub">Panel Operasional • Menu &amp; tombol dirender sesuai @canPermission()</div>
+          </div>
+          <div class="badge">ROLE AKTIF: SUPER ADMIN</div>
+        </header>
+
+        <main class="content">
+          <!-- 4 Summary Statistic Cards -->
+          <section class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Armada</div>
+              <div class="stat-value">18</div>
+              <div class="stat-meta">4 Kategori Kendaraan</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Mobil Tersedia</div>
+              <div class="stat-value">11</div>
+              <div class="stat-meta">Status: AVAILABLE</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Sedang Disewa</div>
+              <div class="stat-value">5</div>
+              <div class="stat-meta">Status: RENTED / ONGOING</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Pesanan Pending</div>
+              <div class="stat-value">3</div>
+              <div class="stat-meta">Menunggu Verifikasi Bayar</div>
+            </div>
+          </section>
+
+          <!-- CRUD Armada Table Panel -->
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Daftar Unit Armada Mobil (Modul D)</div>
+                <div style="font-size: 11px;">Kelola katalog kendaraan, tarif sewa harian, foto unit, dan status ketersediaan.</div>
+              </div>
+              <button type="button" class="btn-solid">+ Tambah Mobil</button>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="toolbar">
+              <input type="text" class="input-box" placeholder="Cari merek, model, atau nomor plat (contoh: Avanza / B 1234 XYZ)..." />
+              <select class="select-box">
+                <option>Kategori: Semua</option>
+                <option>MPV</option>
+                <option>City Car</option>
+                <option>SUV</option>
+                <option>Sedan</option>
+              </select>
+              <select class="select-box">
+                <option>Status: Semua</option>
+                <option>Available</option>
+                <option>Rented</option>
+                <option>Maintenance</option>
+              </select>
+              <button type="button" class="btn-outline" style="padding: 7px 10px;">Filter</button>
+            </div>
+
+            <!-- Table -->
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 42px;">No</th>
+                  <th style="width: 82px;">Foto</th>
+                  <th>Merek &amp; Model</th>
+                  <th>Plat Nomor</th>
+                  <th>Kategori</th>
+                  <th>Spesifikasi</th>
+                  <th>Tarif / Hari</th>
+                  <th>Status</th>
+                  <th style="width: 140px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>
+                    <div class="thumb-x">
+                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" stroke-width="1" />
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" stroke-width="1" />
+                      </svg>
+                    </div>
+                  </td>
+                  <td><strong>Toyota Avanza G</strong><br /><span style="font-size: 11px;">Tahun 2023</span></td>
+                  <td><code>B 1234 XYZ</code></td>
+                  <td>MPV</td>
+                  <td>Manual • 7 Kursi</td>
+                  <td><strong>Rp 350.000</strong></td>
+                  <td><span class="badge badge-solid">AVAILABLE</span></td>
+                  <td>
+                    <div class="actions-cell">
+                      <button type="button" class="btn-outline">Edit</button>
+                      <button type="button" class="btn-outline-dashed">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>
+                    <div class="thumb-x">
+                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" stroke-width="1" />
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" stroke-width="1" />
+                      </svg>
+                    </div>
+                  </td>
+                  <td><strong>Honda Brio RS</strong><br /><span style="font-size: 11px;">Tahun 2022</span></td>
+                  <td><code>D 5678 ABC</code></td>
+                  <td>City Car</td>
+                  <td>Automatic • 5 Kursi</td>
+                  <td><strong>Rp 300.000</strong></td>
+                  <td><span class="badge badge-solid">AVAILABLE</span></td>
+                  <td>
+                    <div class="actions-cell">
+                      <button type="button" class="btn-outline">Edit</button>
+                      <button type="button" class="btn-outline-dashed">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>
+                    <div class="thumb-x">
+                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" stroke-width="1" />
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" stroke-width="1" />
+                      </svg>
+                    </div>
+                  </td>
+                  <td><strong>Mitsubishi Pajero Sport</strong><br /><span style="font-size: 11px;">Tahun 2023</span></td>
+                  <td><code>B 9012 KLM</code></td>
+                  <td>SUV</td>
+                  <td>Automatic • 7 Kursi</td>
+                  <td><strong>Rp 850.000</strong></td>
+                  <td><span class="badge badge-dashed">RENTED</span></td>
+                  <td>
+                    <div class="actions-cell">
+                      <button type="button" class="btn-outline">Edit</button>
+                      <button type="button" class="btn-outline-dashed">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>
+                    <div class="thumb-x">
+                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" stroke-width="1" />
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" stroke-width="1" />
+                      </svg>
+                    </div>
+                  </td>
+                  <td><strong>Toyota Camry V</strong><br /><span style="font-size: 11px;">Tahun 2021</span></td>
+                  <td><code>B 4455 DEF</code></td>
+                  <td>Sedan</td>
+                  <td>Automatic • 5 Kursi</td>
+                  <td><strong>Rp 700.000</strong></td>
+                  <td><span class="badge">MAINTENANCE</span></td>
+                  <td>
+                    <div class="actions-cell">
+                      <button type="button" class="btn-outline">Edit</button>
+                      <button type="button" class="btn-outline-dashed">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Footer / Pagination & RBAC Note -->
+            <div class="panel-footer">
+              <span>* Tombol [Hapus] hanya tampil jika role memiliki izin <code>cars.delete</code> (nonaktif default untuk Staff Rental).</span>
+              <div class="pagination">
+                <span class="page-btn">&lt;</span>
+                <span class="page-btn active">1</span>
+                <span class="page-btn">2</span>
+                <span class="page-btn">3</span>
+                <span class="page-btn">&gt;</span>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

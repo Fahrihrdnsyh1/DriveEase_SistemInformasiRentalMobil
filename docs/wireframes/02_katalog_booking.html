@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe 02 — Katalog Mobil &amp; Form Booking | DriveEase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #FFFFFF;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 20px;
+    }
+
+    .wf-canvas {
+      width: 1280px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 2px solid #000000;
+    }
+
+    .wf-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 14px;
+      border-bottom: 1px solid #000000;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    /* Customer Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      border-bottom: 2px solid #000000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .logo-box {
+      width: 32px;
+      height: 32px;
+      border: 2px solid #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-menu .active {
+      font-weight: 700;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 2px;
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid #000000;
+      padding: 2px 7px;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-solid {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .badge-dashed {
+      border-style: dashed;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px solid #000000;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-solid {
+      background: #000000;
+      color: #FFFFFF;
+      border: 1.5px solid #000000;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-disabled {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.5px dashed #000000;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: not-allowed;
+    }
+
+    /* Main Content: Left Catalog + Right Booking Panel */
+    .workspace {
+      display: grid;
+      grid-template-columns: 860px 1fr;
+      min-height: 670px;
+    }
+
+    .catalog-pane {
+      padding: 24px 26px;
+      border-right: 2px solid #000000;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .section-head h1 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .section-head p {
+      font-size: 12px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      border: 1.5px solid #000000;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-top {
+      display: grid;
+      grid-template-columns: 1fr 160px 130px;
+      gap: 10px;
+    }
+
+    .input-box,
+    .select-box {
+      border: 1.5px solid #000000;
+      background: #FFFFFF;
+      color: #000000;
+      padding: 7px 10px;
+      font-size: 12px;
+      width: 100%;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-label {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .pill {
+      border: 1.5px solid #000000;
+      background: #FFFFFF;
+      color: #000000;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    /* 3-Column Car Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .car-card {
+      border: 2px solid #000000;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .car-card.selected {
+      box-shadow: 4px 4px 0 #000000;
+    }
+
+    .car-photo {
+      position: relative;
+      height: 145px;
+      border-bottom: 1.5px solid #000000;
+      background: #FFFFFF;
+    }
+
+    .car-photo svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .car-photo-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      padding: 3px 8px;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #FFFFFF;
+    }
+
+    .car-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .car-cat {
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .car-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .car-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 6px 0;
+      border-top: 1px dashed #000000;
+      border-bottom: 1px dashed #000000;
+      font-size: 11px;
+    }
+
+    .car-price {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .car-price span {
+      font-size: 11px;
+      font-weight: 400;
+    }
+
+    .car-actions {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .car-actions button {
+      width: 100%;
+    }
+
+    /* Info Strip below cards */
+    .catalog-note {
+      margin-top: 18px;
+      border: 1px dashed #000000;
+      padding: 10px 12px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Right Booking Modal / Panel */
+    .booking-pane {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .booking-modal-frame {
+      border: 2px solid #000000;
+      background: #FFFFFF;
+    }
+
+    .modal-head {
+      background: #000000;
+      color: #FFFFFF;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .modal-close {
+      border: 1px solid #FFFFFF;
+      padding: 0 6px;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+    }
+
+    .modal-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .selected-car-box {
+      border: 1.5px solid #000000;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mini-x {
+      position: relative;
+      width: 74px;
+      height: 52px;
+      border: 1.5px solid #000000;
+    }
+
+    .mini-x svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .calc-box {
+      border: 1.5px solid #000000;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .calc-title {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .calc-total {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1.5px solid #000000;
+      padding-top: 6px;
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .upload-box {
+      border: 1.5px dashed #000000;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .formula-hint {
+      border: 1px dashed #000000;
+      padding: 8px 10px;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+    }
+
+    .wf-footer {
+      border-top: 2px solid #000000;
+      padding: 10px 28px;
+      display: flex;
+      justify-content: space-between;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wf-canvas">
+    <!-- Top Wireframe Label -->
+    <div class="wf-meta-bar">
+      <span>WIREFRAME 02 / 04 — KATALOG MOBIL CUSTOMER &amp; FORM BOOKING</span>
+      <span>DRIVEEASE | LOW-FIDELITY MONOKROM | DESKTOP 1280PX</span>
+    </div>
+
+    <!-- Navbar Customer -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-box">DE</div>
+        <span>DRIVEEASE</span>
+      </div>
+      <nav class="nav-menu">
+        <span class="active">Katalog Mobil</span>
+        <span>Riwayat Sewa Saya (rentals.read_own)</span>
+      </nav>
+      <div class="user-box">
+        <span>Andi Customer</span>
+        <span class="badge">Customer</span>
+        <button type="button" class="btn-outline">Keluar</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="workspace">
+      <!-- Left: Filter + 3-Card Catalog Grid -->
+      <main class="catalog-pane">
+        <div class="section-head">
+          <div>
+            <h1>Katalog Armada Mobil</h1>
+            <p>Pilih unit kendaraan berstatus AVAILABLE untuk melakukan pemesanan sewa.</p>
+          </div>
+          <span class="badge">PERMISSION: cars.read &amp; rentals.create</span>
+        </div>
+
+        <!-- Filter & Search -->
+        <section class="filter-bar">
+          <div class="filter-top">
+            <input type="text" class="input-box" placeholder="Cari merek, model, atau nomor plat mobil..." />
+            <select class="select-box">
+              <option>Status: Semua</option>
+              <option>Available</option>
+              <option>Rented</option>
+              <option>Maintenance</option>
+            </select>
+            <button type="button" class="btn-solid">Cari Armada</button>
+          </div>
+
+          <div class="category-pills">
+            <span class="cat-label">KATEGORI:</span>
+            <button type="button" class="pill active">Semua (6)</button>
+            <button type="button" class="pill">MPV (2)</button>
+            <button type="button" class="pill">City Car (2)</button>
+            <button type="button" class="pill">SUV (1)</button>
+            <button type="button" class="pill">Sedan (1)</button>
+          </div>
+        </section>
+
+        <!-- 3 Car Cards Grid -->
+        <section class="cards-grid">
+          <!-- Card 1 (Selected for Booking) -->
+          <article class="car-card selected">
+            <div class="car-photo">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" stroke-width="0.6" />
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" stroke-width="0.6" />
+              </svg>
+              <span class="car-photo-label">[ FOTO MOBIL ]</span>
+              <span class="badge badge-solid photo-badge">AVAILABLE</span>
+            </div>
+            <div class="car-body">
+              <div class="car-cat">
+                <span>Kategori: MPV</span>
+                <span>B 1234 XYZ</span>
+              </div>
+              <h2 class="car-name">Toyota Avanza G (2023)</h2>
+              <div class="car-specs">
+                <span>Transmisi: Manual</span>
+                <span>Kapasitas: 7 Kursi</span>
+              </div>
+              <div class="car-price">Rp 350.000 <span>/ hari</span></div>
+              <div class="car-actions">
+                <button type="button" class="btn-solid">Dipilih (Booking) &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="car-card">
+            <div class="car-photo">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" stroke-width="0.6" />
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" stroke-width="0.6" />
+              </svg>
+              <span class="car-photo-label">[ FOTO MOBIL ]</span>
+              <span class="badge badge-solid photo-badge">AVAILABLE</span>
+            </div>
+            <div class="car-body">
+              <div class="car-cat">
+                <span>Kategori: City Car</span>
+                <span>D 5678 ABC</span>
+              </div>
+              <h2 class="car-name">Honda Brio RS (2022)</h2>
+              <div class="car-specs">
+                <span>Transmisi: Automatic</span>
+                <span>Kapasitas: 5 Kursi</span>
+              </div>
+              <div class="car-price">Rp 300.000 <span>/ hari</span></div>
+              <div class="car-actions">
+                <button type="button" class="btn-outline">Sewa Sekarang</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 (Rented) -->
+          <article class="car-card">
+            <div class="car-photo">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" stroke-width="0.6" />
+                <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" stroke-width="0.6" />
+              </svg>
+              <span class="car-photo-label">[ FOTO MOBIL ]</span>
+              <span class="badge badge-dashed photo-badge">RENTED</span>
+            </div>
+            <div class="car-body">
+              <div class="car-cat">
+                <span>Kategori: SUV</span>
+                <span>B 9012 KLM</span>
+              </div>
+              <h2 class="car-name">Mitsubishi Pajero (2023)</h2>
+              <div class="car-specs">
+                <span>Transmisi: Automatic</span>
+                <span>Kapasitas: 7 Kursi</span>
+              </div>
+              <div class="car-price">Rp 850.000 <span>/ hari</span></div>
+              <div class="car-actions">
+                <button type="button" class="btn-disabled" disabled>Sedang Disewa</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <div class="catalog-note">
+          <span>Menampilkan 3 dari 6 unit armada | Pagination: [ &lt; ] [ 1 ] [ 2 ] [ &gt; ]</span>
+          <span>Status awal booking: PENDING</span>
+        </div>
+      </main>
+
+      <!-- Right: Panel / Modal Form Booking -->
+      <aside class="booking-pane">
+        <div class="booking-modal-frame">
+          <div class="modal-head">
+            <span>Panel / Modal Form Booking</span>
+            <span class="modal-close">X</span>
+          </div>
+
+          <div class="modal-body">
+            <!-- Selected Car Summary -->
+            <div class="selected-car-box">
+              <div class="mini-x">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="0" y1="0" x2="100" y2="100" stroke="#000000" stroke-width="1" />
+                  <line x1="100" y1="0" x2="0" y2="100" stroke="#000000" stroke-width="1" />
+                </svg>
+              </div>
+              <div>
+                <div style="font-weight: 700;">Toyota Avanza G (2023)</div>
+                <div style="font-size: 11px;">MPV • Manual • B 1234 XYZ</div>
+                <div style="font-size: 12px; font-weight: 700;">Rp 350.000 / hari</div>
+              </div>
+            </div>
+
+            <!-- Booking Dates -->
+            <div class="date-row">
+              <div class="field">
+                <label for="start-date">Tanggal Mulai</label>
+                <input id="start-date" type="date" class="input-box" value="2026-11-24" />
+              </div>
+              <div class="field">
+                <label for="end-date">Tanggal Selesai</label>
+                <input id="end-date" type="date" class="input-box" value="2026-11-26" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Catatan Tambahan (Opsional)</label>
+              <input id="notes" type="text" class="input-box" placeholder="Contoh: Ambil unit pukul 09.00 WIB" />
+            </div>
+
+            <!-- Automatic Cost Estimation -->
+            <div class="calc-box">
+              <div class="calc-title">Ringkasan Estimasi Biaya</div>
+              <div class="calc-row">
+                <span>Tarif Sewa / Hari</span>
+                <span>Rp 350.000</span>
+              </div>
+              <div class="calc-row">
+                <span>Durasi Sewa (inklusif)</span>
+                <span><strong>3 Hari</strong></span>
+              </div>
+              <div class="calc-row">
+                <span>Status Awal Pesanan</span>
+                <span class="badge">PENDING</span>
+              </div>
+              <div class="calc-total">
+                <span>Total Biaya Sewa</span>
+                <span>Rp 1.050.000</span>
+              </div>
+            </div>
+
+            <!-- Upload Bukti Bayar -->
+            <div class="field">
+              <label>Upload Bukti Pembayaran (Opsional saat pesan)</label>
+              <div class="upload-box">
+                <strong>[ + Pilih File Bukti Bayar ]</strong><br />
+                JPG / PNG / WEBP (Maks. 2MB)<br />
+                <code>public/uploads/payments/</code>
+              </div>
+            </div>
+
+            <button type="button" class="btn-solid" style="width: 100%; padding: 11px;">
+              Konfirmasi &amp; Buat Pesanan Sewa
+            </button>
+          </div>
+        </div>
+
+        <div class="formula-hint">
+          <strong>ATURAN HITUNG PRD:</strong><br />
+          total_days = selisih_hari(start_date, end_date) + 1<br />
+          total_price = total_days * price_per_day<br />
+          booking_code = RNT-YYYYMMDD-XXXX
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="wf-footer">
+      <span>&copy; 2026 DriveEase — Portal Customer</span>
+      <span>ROUTE: /catalog | MODAL BOOKING: POST /rentals</span>
+    </footer>
+  </div>
+</body>
+</html>
