@@ -2,7 +2,7 @@
 
 @section('title', 'Dashboard')
 @section('page-title', 'Dashboard Operasional')
-@section('page-subtitle', 'Ringkasan sistem & status hak akses RBAC aktif (Progress 2)')
+@section('page-subtitle', 'Ringkasan sistem & akses cepat modul aktif (Progress 3)')
 
 @section('content')
 @php
@@ -68,16 +68,34 @@
         </div>
     </div>
 
-    <!-- Progress 2 Info Banner -->
-    <div class="rounded-2xl bg-slate-900 text-slate-100 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <!-- Progress 3 Info Banner -->
+    <div class="rounded-2xl bg-slate-900 text-slate-100 p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                Milestone Aktif: Progress 2
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Milestone Aktif: Progress 3
             </span>
-            <h3 class="text-lg font-bold mt-2">Fondasi Laravel 11, 7 Tabel Relasional, Auth &amp; RBAC Dinamis</h3>
+            <h3 class="text-lg font-bold mt-2">Master Data CRUD (Kategori, Armada Mobil &amp; Pengguna) Aktif</h3>
             <p class="text-xs text-slate-300 mt-1">
-                Menu Kategori, Armada, Pengguna (Progress 3) serta Katalog &amp; Transaksi Sewa (Progress 4) saat ini berupa halaman placeholder yang sudah dilindungi middleware RBAC.
+                Modul CRUD Kategori Mobil, CRUD Armada Mobil (upload foto + proteksi RBAC granular), dan CRUD Pengguna sudah siap digunakan. Katalog Customer &amp; Transaksi Sewa akan dibangun pada Progress 4.
             </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            @permission('categories.manage')
+                <a href="{{ route('categories.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+                    Kategori Mobil
+                </a>
+            @endpermission
+            @permission('cars.read')
+                <a href="{{ route('cars.index') }}" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition">
+                    Armada Mobil
+                </a>
+            @endpermission
+            @permission('users.manage')
+                <a href="{{ route('users.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+                    Pengguna
+                </a>
+            @endpermission
         </div>
     </div>
 </div>

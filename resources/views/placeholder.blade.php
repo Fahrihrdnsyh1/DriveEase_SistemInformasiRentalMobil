@@ -31,25 +31,5 @@
             Middleware route: <code class="px-1.5 py-0.5 rounded bg-white border border-emerald-300 font-mono text-emerald-800">permission:{{ $requiredPermission }}</code>
         </p>
     </div>
-
-    @if (!empty($showCarsDeleteDemo))
-        <div class="border-t border-slate-200 pt-5 max-w-md mx-auto space-y-3">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Demo Dinamis Izin <code class="font-mono">cars.delete</code></p>
-            @permission('cars.delete')
-                <div class="space-y-2">
-                    <p class="text-xs text-emerald-700">Role Anda saat ini <strong>MEMILIKI</strong> izin <code>cars.delete</code>, sehingga tombol di bawah tampil:</p>
-                    <a href="{{ route('cars.test-delete') }}"
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
-                        Uji Akses Hapus Mobil (cars.delete)
-                    </a>
-                </div>
-            @else
-                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600 space-y-2">
-                    <p>Tombol <strong>Hapus Mobil</strong> disembunyikan oleh directive <code>@@permission('cars.delete')</code> karena role Anda belum memiliki izin tersebut.</p>
-                    <p>Coba akses langsung <a href="{{ route('cars.test-delete') }}" class="text-indigo-600 underline font-mono">/cars/test-delete</a> untuk melihat halaman <strong>403 Forbidden</strong>.</p>
-                </div>
-            @endpermission
-        </div>
-    @endif
 </div>
 @endsection

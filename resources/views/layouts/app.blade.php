@@ -81,11 +81,16 @@
                     </a>
                 @endpermission
 
-                @anypermission(['categories.manage', 'cars.create', 'cars.update', 'cars.delete', 'rentals.manage_all'])
+                @php
+                    $canOpenCarsManagement = $user->hasAnyPermission(['cars.create', 'cars.update', 'cars.delete'])
+                        || ($user->isStaffOrAdmin() && $user->hasPermission('cars.read'));
+                @endphp
+
+                @if ($canOpenCarsManagement || $user->hasAnyPermission(['categories.manage', 'rentals.manage_all']))
                     <p class="px-3 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Operasional Rental
                     </p>
-                @endanypermission
+                @endif
 
                 @permission('categories.manage')
                     <a href="{{ route('categories.index') }}"
@@ -97,7 +102,7 @@
                     </a>
                 @endpermission
 
-                @anypermission(['cars.create', 'cars.update', 'cars.delete'])
+                @if ($canOpenCarsManagement)
                     <a href="{{ route('cars.index') }}"
                        class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('cars.*') ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -105,7 +110,7 @@
                         </svg>
                         <span>Armada Mobil</span>
                     </a>
-                @endanypermission
+                @endif
 
                 @permission('rentals.manage_all')
                     <a href="{{ route('rentals.index') }}"
