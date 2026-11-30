@@ -73,7 +73,8 @@ class RbacProgress2Test extends TestCase
 
         $this->actingAs($customer)->get('/catalog')->assertOk();
         $this->actingAs($customer)->get('/my-rentals')->assertOk();
-        $this->actingAs($customer)->get('/dashboard')->assertStatus(403);
+        $this->actingAs($customer)->get('/dashboard')->assertRedirect('/catalog');
+        $this->actingAs($customer)->get('/rentals')->assertStatus(403)->assertSee('rentals.manage_all');
         $this->actingAs($customer)->get('/rbac')->assertStatus(403)->assertSee('rbac.manage');
     }
 
@@ -92,7 +93,7 @@ class RbacProgress2Test extends TestCase
             ->assertRedirect("/rbac/roles/{$staffRole->id}/permissions");
 
         $staff->clearPermissionCache();
-        $car = Car::firstOrFail();
+        $car = Car::doesntHave('rentals')->firstOrFail();
         $this->actingAs($staff->fresh())
             ->delete("/cars/{$car->id}")
             ->assertRedirect('/cars');

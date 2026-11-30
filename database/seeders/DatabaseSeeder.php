@@ -5,8 +5,10 @@ namespace Database\Seeders;
 use App\Models\Car;
 use App\Models\CarCategory;
 use App\Models\Permission;
+use App\Models\Rental;
 use App\Models\Role;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -97,7 +99,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        $staffUser = User::updateOrCreate(
             ['email' => 'staff@rentalmobil.test'],
             [
                 'role_id' => $staffRental->id,
@@ -108,7 +110,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        $customerUser = User::updateOrCreate(
             ['email' => 'customer@rentalmobil.test'],
             [
                 'role_id' => $customer->id,
@@ -135,8 +137,8 @@ class DatabaseSeeder extends Seeder
             ['description' => 'Kendaraan bertenaga dengan ground clearance tinggi untuk berbagai medan.']
         );
 
-        // 6. Seed 3 contoh cars awal
-        Car::updateOrCreate(
+        // 6. Seed 4 contoh armada mobil (3 available, 1 rented untuk transaksi ongoing)
+        $avanza = Car::updateOrCreate(
             ['plate_number' => 'B 1234 XYZ'],
             [
                 'category_id' => $mpv->id,
@@ -151,7 +153,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        Car::updateOrCreate(
+        $brio = Car::updateOrCreate(
             ['plate_number' => 'D 5678 ABC'],
             [
                 'category_id' => $cityCar->id,
@@ -166,7 +168,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        Car::updateOrCreate(
+        $pajero = Car::updateOrCreate(
             ['plate_number' => 'B 9012 KLM'],
             [
                 'category_id' => $suv->id,
@@ -176,8 +178,83 @@ class DatabaseSeeder extends Seeder
                 'transmission' => 'Automatic',
                 'seats' => 7,
                 'price_per_day' => 850000.00,
+                'status' => 'rented',
+                'image_path' => null,
+            ]
+        );
+
+        Car::updateOrCreate(
+            ['plate_number' => 'B 3456 GHI'],
+            [
+                'category_id' => $mpv->id,
+                'brand' => 'Suzuki',
+                'model' => 'Ertiga GX',
+                'year' => 2024,
+                'transmission' => 'Automatic',
+                'seats' => 7,
+                'price_per_day' => 380000.00,
                 'status' => 'available',
                 'image_path' => null,
+            ]
+        );
+
+        // 7. Seed 3 data sample transaksi dummy (returned, ongoing, pending)
+        $today = Carbon::today();
+
+        // Transaksi 1: RETURNED (sudah selesai dengan denda keterlambatan 1 hari agar pendapatan terlihat)
+        Rental::updateOrCreate(
+            ['booking_code' => 'RNT-' . $today->copy()->subDays(10)->format('Ymd') . '-1001'],
+            [
+                'user_id' => $customerUser->id,
+                'car_id' => $avanza->id,
+                'verified_by' => $staffUser->id,
+                'start_date' => $today->copy()->subDays(10)->toDateString(),
+                'end_date' => $today->copy()->subDays(8)->toDateString(),
+                'actual_return_date' => $today->copy()->subDays(7)->toDateString(),
+                'total_days' => 3,
+                'total_price' => 1050000.00,
+                'late_fee' => 350000.00,
+                'payment_proof' => null,
+                'status' => 'returned',
+                'notes' => 'Sewa perjalanan keluarga Bandung - Garut (terlambat 1 hari).',
+            ]
+        );
+
+        // Transaksi 2: ONGOING (unit Pajero sedang disewa, melewati end_date agar mudah uji denda otomatis)
+        Rental::updateOrCreate(
+            ['booking_code' => 'RNT-' . $today->copy()->subDays(3)->format('Ymd') . '-1002'],
+            [
+                'user_id' => $customerUser->id,
+                'car_id' => $pajero->id,
+                'verified_by' => $staffUser->id,
+                'start_date' => $today->copy()->subDays(3)->toDateString(),
+                'end_date' => $today->copy()->subDays(1)->toDateString(),
+                'actual_return_date' => null,
+                'total_days' => 3,
+                'total_price' => 2550000.00,
+                'late_fee' => 0.00,
+                'payment_proof' => null,
+                'status' => 'ongoing',
+                'notes' => 'Sewa dinas luar kota — siap diuji pengembalian + denda.',
+            ]
+        );
+
+        // Transaksi 3: PENDING (menunggu verifikasi Staff di halaman /rentals)
+        Rental::updateOrCreate(
+            ['booking_code' => 'RNT-' . $today->format('Ymd') . '-1003'],
+            [
+                'user_id' => $customerUser->id,
+                'car_id' => $brio->id,
+                'verified_by' => null,
+                'start_date' => $today->copy()->addDays(1)->toDateString(),
+                'end_date' => $today->copy()->addDays(2)->toDateString(),
+                'actual_return_date' => null,
+                'total_days' => 2,
+                'total_price' => 600000.00,
+                'late_fee' => 0.00,
+                'payment_proof' => null,
+                'status' => 'pending',
+                'notes' => 'Ambil unit pagi pukul 09.00 WIB.',
             ]
         );
     }
