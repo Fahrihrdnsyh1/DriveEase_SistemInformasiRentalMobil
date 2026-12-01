@@ -93,7 +93,7 @@ Salin `.env.example` menjadi `.env` di folder root aplikasi (sejajar dengan `art
 ```env
 APP_NAME="DriveEase"
 APP_ENV=production
-APP_KEY=base64:HzRbDw7eP8TbC1M7bkrA57+dpomBpsTrBAzAl+b/zu0=
+APP_KEY=base64:ISI_DENGAN_HASIL_PHP_ARTISAN_KEY_GENERATE_SHOW
 APP_DEBUG=false
 APP_TIMEZONE=Asia/Jakarta
 APP_URL=https://driveease.domainanda.com
