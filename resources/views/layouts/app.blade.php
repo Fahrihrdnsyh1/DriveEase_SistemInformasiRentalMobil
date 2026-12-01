@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dashboard') — DriveEase</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-mark.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
@@ -23,14 +24,16 @@
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
                class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-200 lg:translate-x-0 lg:static lg:inset-auto shrink-0">
             <!-- Brand -->
-            <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800">
-                <a href="{{ $user->isStaffOrAdmin() ? route('dashboard') : route('catalog.index') }}" class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-500 text-white font-bold flex items-center justify-center">
-                        DE
+            <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800">
+                <a href="{{ $user->isStaffOrAdmin() ? route('dashboard') : route('catalog.index') }}" class="flex items-center gap-2.5">
+                    <div class="h-9 px-2 rounded-xl bg-white flex items-center justify-center shadow-sm shrink-0">
+                        <img src="{{ asset('images/logo-mark.png') }}" alt="Logo DriveEase" class="h-6 w-auto object-contain">
                     </div>
                     <div>
-                        <p class="font-bold text-white leading-none">DriveEase</p>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Rental Mobil RBAC</p>
+                        <p class="font-extrabold text-base leading-none tracking-tight">
+                            <span class="text-white">Drive</span><span class="text-teal-400">Ease</span>
+                        </p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Rental Mobil</p>
                     </div>
                 </a>
                 <button type="button" @click="sidebarOpen = false" class="lg:hidden text-slate-400 hover:text-white">
@@ -190,12 +193,14 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3 shrink-0">
-                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        {{ $roleName }} ({{ count($user->getPermissionSlugs()) }} izin)
-                    </span>
-                </div>
+                @if ($user?->role?->isSuperAdmin())
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            {{ $roleName }} ({{ count($user->getPermissionSlugs()) }} izin)
+                        </span>
+                    </div>
+                @endif
             </header>
 
             <!-- Page Body -->

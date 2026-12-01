@@ -63,7 +63,18 @@ class Progress4RentalTest extends TestCase
         $staff = User::where('email', 'staff@rentalmobil.test')->firstOrFail();
         $admin = User::where('email', 'admin@rentalmobil.test')->firstOrFail();
 
-        $car = Car::where('plate_number', 'B 3456 GHI')->firstOrFail();
+        $category = \App\Models\CarCategory::firstOrFail();
+        $car = Car::create([
+            'category_id' => $category->id,
+            'brand' => 'Suzuki',
+            'model' => 'Ertiga Uji E2E',
+            'plate_number' => 'B 9876 E2E',
+            'year' => 2024,
+            'transmission' => 'Automatic',
+            'seats' => 7,
+            'price_per_day' => 380000.00,
+            'status' => 'available',
+        ]);
         $this->assertSame('available', $car->status);
 
         $today = Carbon::today();

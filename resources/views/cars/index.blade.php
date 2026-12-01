@@ -206,11 +206,13 @@
         @endif
     </div>
 
-    <!-- RBAC Granular Hint -->
-    <div class="rounded-xl bg-slate-100 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
-        <span>
-            <strong>Proteksi RBAC Granular:</strong> Tombol <em>Tambah</em> (<code class="font-mono">cars.create</code>), <em>Edit</em> (<code class="font-mono">cars.update</code>), dan <em>Hapus</em> (<code class="font-mono">cars.delete</code>) tampil otomatis sesuai checkbox role di menu Manajemen RBAC.
-        </span>
-    </div>
+    @if (auth()->user()?->role?->isSuperAdmin())
+        <!-- RBAC Granular Hint (Khusus Super Admin) -->
+        <div class="rounded-xl bg-slate-100 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+            <span>
+                <strong>Proteksi RBAC Granular:</strong> Tombol <em>Tambah</em> (<code class="font-mono">cars.create</code>), <em>Edit</em> (<code class="font-mono">cars.update</code>), dan <em>Hapus</em> (<code class="font-mono">cars.delete</code>) tampil otomatis sesuai checkbox role di menu Manajemen RBAC.
+            </span>
+        </div>
+    @endif
 </div>
 @endsection

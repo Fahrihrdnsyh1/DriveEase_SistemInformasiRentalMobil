@@ -213,7 +213,8 @@ class CarController extends Controller
         $directory = public_path('uploads/cars');
         File::ensureDirectoryExists($directory);
 
-        $extension = strtolower($file->getClientOriginalExtension() ?: $file->extension() ?: 'jpg');
+        $detectedExt = strtolower($file->extension() ?: $file->getClientOriginalExtension() ?: 'jpg');
+        $extension = in_array($detectedExt, ['jpg', 'jpeg', 'png', 'webp'], true) ? $detectedExt : 'jpg';
         $filename = 'car_' . date('YmdHis') . '_' . Str::random(8) . '.' . $extension;
 
         $file->move($directory, $filename);

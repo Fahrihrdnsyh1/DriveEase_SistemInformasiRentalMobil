@@ -93,7 +93,18 @@ class RbacProgress2Test extends TestCase
             ->assertRedirect("/rbac/roles/{$staffRole->id}/permissions");
 
         $staff->clearPermissionCache();
-        $car = Car::doesntHave('rentals')->firstOrFail();
+        $category = \App\Models\CarCategory::firstOrFail();
+        $car = Car::create([
+            'category_id' => $category->id,
+            'brand' => 'Toyota',
+            'model' => 'Uji Hapus RBAC',
+            'plate_number' => 'B 1111 DEL',
+            'year' => 2024,
+            'transmission' => 'Manual',
+            'seats' => 5,
+            'price_per_day' => 300000.00,
+            'status' => 'available',
+        ]);
         $this->actingAs($staff->fresh())
             ->delete("/cars/{$car->id}")
             ->assertRedirect('/cars');

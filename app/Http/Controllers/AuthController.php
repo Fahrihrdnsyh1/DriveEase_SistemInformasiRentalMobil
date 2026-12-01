@@ -67,7 +67,13 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
-        $customerRole = Role::where('name', 'Customer')->firstOrFail();
+        $customerRole = Role::where('name', 'Customer')->first();
+
+        if (! $customerRole) {
+            return back()
+                ->withInput()
+                ->with('error', 'Role Customer belum tersedia di sistem. Silakan hubungi administrator.');
+        }
 
         $user = User::create([
             'role_id' => $customerRole->id,
