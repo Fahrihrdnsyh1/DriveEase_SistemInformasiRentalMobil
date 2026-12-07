@@ -3,7 +3,7 @@
 @section('title', 'Registrasi Customer')
 
 @section('content')
-<div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-[0_24px_60px_rgba(10,37,88,0.22)] border border-white/90 p-7 sm:p-8 max-w-lg mx-auto lg:ml-auto lg:mr-0">
+<div class="bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-[0_24px_60px_rgba(10,37,88,0.22)] border border-white/90 p-5 sm:p-7 lg:p-8 w-full max-w-lg mx-auto lg:ml-auto lg:mr-0">
     <div class="mb-6">
         <h2 class="text-2xl font-extrabold text-[#0A2558] tracking-tight">Registrasi Customer</h2>
         <p class="text-sm text-slate-600 mt-1">Buat akun penyewa untuk melihat katalog dan memesan mobil.</p>

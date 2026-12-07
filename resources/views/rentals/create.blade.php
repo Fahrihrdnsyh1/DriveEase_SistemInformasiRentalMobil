@@ -79,7 +79,7 @@
         </div>
 
         <!-- Right: Booking Form + Live Price Calculator -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 lg:p-8">
             <h3 class="text-lg font-bold text-slate-900 mb-1">Detail Pemesanan</h3>
             <p class="text-xs text-slate-500 mb-6">
                 Penyewa: <strong>{{ auth()->user()->name }}</strong> ({{ auth()->user()->email }})
@@ -165,13 +165,13 @@
                     @enderror
                 </div>
 
-                <div class="pt-2 flex flex-wrap items-center gap-3">
+                <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
                     <button id="btn-submit-booking" type="submit"
-                            class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                            class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
                         Buat Pesanan Sewa
                     </button>
                     <a href="{{ route('catalog.index') }}"
-                       class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold transition">
+                       class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold transition">
                         Batal
                     </a>
                 </div>

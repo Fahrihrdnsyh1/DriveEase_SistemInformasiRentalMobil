@@ -90,7 +90,45 @@
             @endpermission
         </div>
 
-        <div class="overflow-x-auto">
+        <!-- Mobile Card List (< md) -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse ($recentRentals as $rental)
+                <div class="p-4 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <span class="font-mono text-xs font-bold text-slate-900">{{ $rental->booking_code }}</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border {{ $rental->statusBadgeClass() }}">
+                            {{ $rental->statusLabel() }}
+                        </span>
+                    </div>
+                    <div class="text-xs text-slate-600 space-y-0.5">
+                        <p class="font-semibold text-slate-900">{{ $rental->user?->name ?? '—' }}</p>
+                        <p>{{ $rental->car?->brand }} {{ $rental->car?->model }} <span class="font-mono text-slate-500">({{ $rental->car?->plate_number }})</span></p>
+                        <p class="text-slate-500">{{ $rental->start_date?->format('d M Y') }} – {{ $rental->end_date?->format('d M Y') }} ({{ $rental->total_days }}h)</p>
+                    </div>
+                    <div class="pt-1 flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Rp {{ number_format($rental->grandTotal(), 0, ',', '.') }}</p>
+                            @if ((float) $rental->late_fee > 0)
+                                <p class="text-[11px] text-red-600 font-semibold">+ Denda Rp {{ number_format((float) $rental->late_fee, 0, ',', '.') }}</p>
+                            @endif
+                        </div>
+                        @permission('rentals.manage_all')
+                            <a href="{{ route('rentals.show', $rental) }}"
+                               class="inline-flex items-center px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-semibold transition">
+                                Detail
+                            </a>
+                        @endpermission
+                    </div>
+                </div>
+            @empty
+                <div class="p-6 text-center text-sm text-slate-500">
+                    Belum ada transaksi penyewaan tercatat.
+                </div>
+            @endforelse
+        </div>
+
+        <!-- Desktop & Tablet Table (md+) -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">

@@ -33,9 +33,46 @@
         </a>
     </div>
 
-    <!-- Categories Table -->
+    <!-- Categories Table (Desktop) & Cards (Mobile) -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile Card View (< md) -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse ($categories as $category)
+                <div class="p-4 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-bold text-slate-900 text-sm">{{ $category->name }}</h3>
+                        <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $category->cars_count > 0 ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-slate-100 text-slate-600' }}">
+                            {{ $category->cars_count }} unit
+                        </span>
+                    </div>
+                    @if ($category->description)
+                        <p class="text-xs text-slate-600">{{ $category->description }}</p>
+                    @endif
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+                        <a href="{{ route('categories.edit', $category) }}"
+                           class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                            Edit
+                        </a>
+                        <form method="POST" action="{{ route('categories.destroy', $category) }}"
+                              onsubmit="return confirm('Yakin ingin menghapus kategori {{ addslashes($category->name) }}?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit"
+                                    class="inline-flex items-center px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-xs font-semibold transition">
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @empty
+                <div class="p-8 text-center text-sm text-slate-500">
+                    Belum ada kategori mobil yang sesuai.
+                </div>
+            @endforelse
+        </div>
+
+        <!-- Desktop & Tablet Table (md+) -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">

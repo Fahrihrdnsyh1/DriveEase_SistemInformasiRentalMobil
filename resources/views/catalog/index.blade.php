@@ -7,46 +7,46 @@
 @section('content')
 <div class="space-y-6">
     <!-- Hero Strip & Quick Stats -->
-    <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-slate-900 text-white p-6 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-slate-900 text-white p-5 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-200">DriveEase Portal Penyewa</p>
-            <h2 class="text-2xl font-bold mt-1">Temukan Armada Siap Jalan Hari Ini</h2>
-            <p class="text-sm text-indigo-100 mt-1">
+            <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-indigo-200">DriveEase Portal Penyewa</p>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">Temukan Armada Siap Jalan Hari Ini</h2>
+            <p class="text-xs sm:text-sm text-indigo-100 mt-1">
                 Tersedia <strong>{{ $availableCount }}</strong> unit siap sewa dari total <strong>{{ $totalCount }}</strong> armada terdaftar.
             </p>
         </div>
 
         @permission('rentals.read_own')
             <a href="{{ route('my-rentals.index') }}"
-               class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-sm font-semibold transition shrink-0">
+               class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold transition shrink-0">
                 Lihat Riwayat Sewa Saya &rarr;
             </a>
         @endpermission
     </div>
 
     <!-- Search & Category Filter -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
-        <form method="GET" action="{{ route('catalog.index') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3.5">
+        <form method="GET" action="{{ route('catalog.index') }}" class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 sm:gap-3">
             @if ($categoryId !== '')
                 <input type="hidden" name="category_id" value="{{ $categoryId }}">
             @endif
 
             <div class="flex-1">
                 <input type="text" name="search" value="{{ $search }}"
-                       placeholder="Cari merek, model mobil, atau plat nomor (contoh: Avanza, Brio, Pajero)..."
-                       class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                       placeholder="Cari merek, model, atau plat nomor..."
+                       class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
             </div>
 
-            <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer shrink-0">
-                <input type="checkbox" name="available_only" value="1" {{ $onlyAvailable ? 'checked' : '' }}
-                       onchange="this.form.submit()"
-                       class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
-                <span>Hanya Tersedia</span>
-            </label>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <label class="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer shrink-0">
+                    <input type="checkbox" name="available_only" value="1" {{ $onlyAvailable ? 'checked' : '' }}
+                           onchange="this.form.submit()"
+                           class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                    <span>Hanya Tersedia</span>
+                </label>
 
-            <div class="flex items-center gap-2">
                 <button type="submit"
-                        class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+                        class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
                     Cari
                 </button>
                 @if ($search !== '' || $categoryId !== '' || $onlyAvailable)
@@ -81,7 +81,7 @@
             <p class="text-sm text-slate-500">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
         </div>
     @else
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
             @foreach ($cars as $car)
                 @php
                     $isAvailable = $car->status === 'available';

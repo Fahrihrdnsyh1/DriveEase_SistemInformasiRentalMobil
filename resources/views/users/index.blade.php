@@ -52,9 +52,72 @@
         </div>
     </div>
 
-    <!-- Users Table -->
+    <!-- Users Table (Desktop) & Cards (Mobile) -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile Card View (< md) -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse ($users as $item)
+                @php
+                    $roleName = $item->role?->name ?? 'Tanpa Role';
+                    $roleBadge = match (strtolower($roleName)) {
+                        'super admin' => 'bg-indigo-100 text-indigo-800 border-indigo-200',
+                        'staff rental' => 'bg-amber-100 text-amber-800 border-amber-200',
+                        'customer' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                        default => 'bg-sky-100 text-sky-800 border-sky-200',
+                    };
+                    $isSelf = $item->id === auth()->id();
+                @endphp
+                <div class="p-4 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-bold text-slate-900 text-sm truncate">{{ $item->name }}</span>
+                                @if ($isSelf)
+                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-200 text-slate-700">Anda</span>
+                                @endif
+                            </div>
+                            <p class="text-xs text-slate-500 truncate">{{ $item->email }}</p>
+                        </div>
+                        <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border {{ $roleBadge }}">
+                            {{ $roleName }}
+                        </span>
+                    </div>
+                    <div class="text-xs text-slate-600 flex flex-wrap items-center justify-between gap-1">
+                        <span>HP: {{ $item->phone ?: '—' }}</span>
+                        <span class="text-slate-400">Terdaftar {{ $item->created_at?->format('d M Y') }}</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+                        <a href="{{ route('users.edit', $item) }}"
+                           class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                            Edit
+                        </a>
+                        @if ($isSelf)
+                            <button type="button" disabled
+                                    class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-100 text-slate-400 text-xs font-semibold cursor-not-allowed">
+                                Aktif
+                            </button>
+                        @else
+                            <form method="POST" action="{{ route('users.destroy', $item) }}"
+                                  onsubmit="return confirm('Yakin ingin menghapus akun pengguna {{ addslashes($item->name) }}?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="inline-flex items-center px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-xs font-semibold transition">
+                                    Hapus
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="p-8 text-center text-sm text-slate-500">
+                    Tidak ada data pengguna yang sesuai dengan filter saat ini.
+                </div>
+            @endforelse
+        </div>
+
+        <!-- Desktop & Tablet Table (md+) -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">

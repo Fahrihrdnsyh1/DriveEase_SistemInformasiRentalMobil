@@ -86,33 +86,33 @@
 
                 <!-- Dates & Cost Table -->
                 <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 text-sm">
-                    <div class="px-4 py-3 flex justify-between">
+                    <div class="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-0.5">
                         <span class="text-slate-600">Periode Sewa</span>
                         <span class="font-semibold text-slate-900">
                             {{ $rental->start_date?->format('d M Y') }} s/d {{ $rental->end_date?->format('d M Y') }} ({{ $rental->total_days }} hari)
                         </span>
                     </div>
-                    <div class="px-4 py-3 flex justify-between">
+                    <div class="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-0.5">
                         <span class="text-slate-600">Tanggal Pengembalian Aktual</span>
                         <span class="font-semibold text-slate-900">
                             {{ $rental->actual_return_date ? $rental->actual_return_date->format('d M Y') : 'Belum dikembalikan' }}
                         </span>
                     </div>
-                    <div class="px-4 py-3 flex justify-between">
+                    <div class="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-0.5">
                         <span class="text-slate-600">Tarif Harian Armada</span>
                         <span class="font-semibold text-slate-900">Rp {{ number_format((float) $rental->car?->price_per_day, 0, ',', '.') }} / hari</span>
                     </div>
-                    <div class="px-4 py-3 flex justify-between">
+                    <div class="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-0.5">
                         <span class="text-slate-600">Subtotal Biaya Sewa</span>
                         <span class="font-semibold text-slate-900">Rp {{ number_format((float) $rental->total_price, 0, ',', '.') }}</span>
                     </div>
-                    <div class="px-4 py-3 flex justify-between">
+                    <div class="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-0.5">
                         <span class="text-slate-600">Denda Keterlambatan</span>
                         <span class="font-semibold {{ (float) $rental->late_fee > 0 ? 'text-red-600' : 'text-slate-900' }}">
                             Rp {{ number_format((float) $rental->late_fee, 0, ',', '.') }}
                         </span>
                     </div>
-                    <div class="px-4 py-3.5 bg-indigo-50/70 flex justify-between text-base font-bold text-indigo-900">
+                    <div class="px-4 py-3.5 bg-indigo-50/70 flex flex-col sm:flex-row sm:justify-between gap-0.5 text-base font-bold text-indigo-900">
                         <span>Total Pembayaran Akhir</span>
                         <span>Rp {{ number_format($rental->grandTotal(), 0, ',', '.') }}</span>
                     </div>

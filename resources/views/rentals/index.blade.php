@@ -66,9 +66,92 @@
         </form>
     </div>
 
-    <!-- Rentals Table -->
+    <!-- Rentals Table (Desktop) & Cards (Mobile/Tablet) -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile & Tablet Card View (< lg) -->
+        <div class="lg:hidden divide-y divide-slate-100">
+            @forelse ($rentals as $rental)
+                @php
+                    $hasProof = $rental->payment_proof && file_exists(public_path($rental->payment_proof));
+                @endphp
+                <div class="p-4 space-y-3">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <a href="{{ route('rentals.show', $rental) }}" class="font-mono font-bold text-indigo-700 text-xs hover:underline">
+                                {{ $rental->booking_code }}
+                            </a>
+                            <p class="text-[11px] text-slate-400">{{ $rental->created_at?->format('d M Y H:i') }}</p>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border {{ $rental->statusBadgeClass() }}">
+                            {{ $rental->statusLabel() }}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="rounded-xl bg-slate-50 p-2.5">
+                            <p class="text-[10px] uppercase font-bold text-slate-400">Penyewa</p>
+                            <p class="font-semibold text-slate-900">{{ $rental->user?->name ?? '—' }}</p>
+                            <p class="text-slate-500 truncate">{{ $rental->user?->email }}</p>
+                        </div>
+                        <div class="rounded-xl bg-slate-50 p-2.5">
+                            <p class="text-[10px] uppercase font-bold text-slate-400">Armada</p>
+                            <p class="font-semibold text-slate-900">{{ $rental->car?->brand }} {{ $rental->car?->model }}</p>
+                            <p class="font-mono text-slate-500">{{ $rental->car?->plate_number }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="text-slate-600">
+                            {{ $rental->start_date?->format('d M Y') }} – {{ $rental->end_date?->format('d M Y') }}
+                            <span class="text-slate-400">({{ $rental->total_days }} hari)</span>
+                        </div>
+                        @if ($hasProof)
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Ada Bukti
+                            </span>
+                        @else
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">
+                                Belum Ada Bukti
+                            </span>
+                        @endif
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Rp {{ number_format($rental->grandTotal(), 0, ',', '.') }}</p>
+                            @if ((float) $rental->late_fee > 0)
+                                <p class="text-[11px] text-red-600 font-semibold">+ Denda Rp {{ number_format((float) $rental->late_fee, 0, ',', '.') }}</p>
+                            @endif
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <a href="{{ route('rentals.show', $rental) }}"
+                               class="inline-flex items-center px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                                Detail / Proses
+                            </a>
+                            @permission('rentals.delete')
+                                <form method="POST" action="{{ route('rentals.destroy', $rental) }}"
+                                      onsubmit="return confirm('Yakin ingin menghapus permanen transaksi {{ $rental->booking_code }}?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="inline-flex items-center px-3 py-2 rounded-lg border border-red-200 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-xs font-semibold transition">
+                                        Hapus
+                                    </button>
+                                </form>
+                            @endpermission
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <div class="p-8 text-center text-sm text-slate-500">
+                    Tidak ada data transaksi yang sesuai dengan filter saat ini.
+                </div>
+            @endforelse
+        </div>
+
+        <!-- Desktop Table (lg+) -->
+        <div class="hidden lg:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">

@@ -20,31 +20,31 @@
         }
     </style>
 </head>
-<body class="bg-white text-slate-800 min-h-screen flex flex-col antialiased">
+<body class="bg-white text-slate-800 min-h-screen flex flex-col antialiased overflow-x-hidden">
     <!-- Top Header -->
     <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <a href="{{ route('login') }}" class="flex items-center gap-2.5 group">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <a href="{{ route('login') }}" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
                 <img src="{{ asset('images/logo-mark.png') }}" alt="Logo DriveEase"
-                     class="h-8 w-auto object-contain transition-transform group-hover:scale-105">
-                <div class="flex items-baseline gap-2">
-                    <span class="font-extrabold text-xl tracking-tight">
+                     class="h-7 sm:h-8 w-auto object-contain shrink-0 transition-transform group-hover:scale-105">
+                <div class="flex items-baseline gap-2 min-w-0">
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight">
                         <span class="text-[#0A2558]">Drive</span><span class="text-[#199A94]">Ease</span>
                     </span>
-                    <span class="hidden sm:inline text-xs text-slate-500 font-medium">
+                    <span class="hidden md:inline text-xs text-slate-500 font-medium truncate">
                         Sistem Informasi Rental Mobil
                     </span>
                 </div>
             </a>
 
-            <div class="flex items-center gap-2.5 text-sm">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm shrink-0">
                 <a href="{{ route('login') }}"
-                   class="px-5 py-2 rounded-xl font-semibold transition {{ request()->routeIs('login') ? 'bg-[#0B2A5B] text-white shadow-sm' : 'border border-teal-700/35 text-[#0B2A5B] hover:bg-teal-50' }}">
+                   class="px-3.5 sm:px-5 py-2 rounded-xl font-semibold transition {{ request()->routeIs('login') ? 'bg-[#0B2A5B] text-white shadow-sm' : 'border border-teal-700/35 text-[#0B2A5B] hover:bg-teal-50' }}">
                     Masuk
                 </a>
                 <a href="{{ route('register') }}"
-                   class="px-5 py-2 rounded-xl font-semibold transition {{ request()->routeIs('register') ? 'bg-[#0B2A5B] text-white shadow-sm' : 'border border-teal-700/35 text-[#0B2A5B] hover:bg-teal-50' }}">
-                    Daftar Customer
+                   class="px-3.5 sm:px-5 py-2 rounded-xl font-semibold transition {{ request()->routeIs('register') ? 'bg-[#0B2A5B] text-white shadow-sm' : 'border border-teal-700/35 text-[#0B2A5B] hover:bg-teal-50' }}">
+                    Daftar<span class="hidden sm:inline"> Customer</span>
                 </a>
             </div>
         </div>
@@ -53,13 +53,13 @@
     <!-- Main Hero Section with Illustration Background -->
     <main class="relative flex-1 flex items-center justify-center overflow-hidden bg-cover bg-no-repeat"
           style="background-image: url('{{ asset('images/auth-bg.jpg') }}'); background-position: 52% center;">
-        <!-- Readability Overlay: solid soft white on mobile, narrow left fade on desktop so car & navy-teal backdrop stay sharp -->
-        <div class="auth-hero-overlay absolute inset-0 bg-white/85 lg:bg-transparent pointer-events-none"></div>
+        <!-- Readability Overlay: solid soft white on mobile/tablet, narrow left fade on desktop so car & navy-teal backdrop stay sharp -->
+        <div class="auth-hero-overlay absolute inset-0 bg-white/85 md:bg-white/80 lg:bg-transparent pointer-events-none"></div>
 
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                <!-- Left Column: Brand Value & 3 Service Highlights -->
-                <div class="lg:col-span-5 space-y-6">
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                <!-- Left Column on Desktop (Below Form on Mobile/Tablet): Brand Value & 3 Service Highlights -->
+                <div class="order-2 lg:order-1 lg:col-span-5 space-y-5 sm:space-y-6 max-w-lg mx-auto lg:max-w-none lg:mx-0">
                     <div class="space-y-4">
                         <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-50/95 border border-teal-200/80 text-teal-800 text-xs font-semibold shadow-sm">
                             <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
@@ -118,8 +118,8 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Frosted Glass Form Card -->
-                <div class="lg:col-span-7">
+                <!-- Right Column on Desktop (First on Mobile/Tablet): Frosted Glass Form Card -->
+                <div class="order-1 lg:order-2 lg:col-span-7 w-full">
                     @yield('content')
                 </div>
             </div>

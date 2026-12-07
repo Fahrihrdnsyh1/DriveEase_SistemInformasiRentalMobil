@@ -84,9 +84,93 @@
         </div>
     </div>
 
-    <!-- Cars Table -->
+    <!-- Cars Table (Desktop) & Cards (Mobile/Tablet) -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile & Tablet Card View (< lg) -->
+        <div class="lg:hidden divide-y divide-slate-100">
+            @forelse ($cars as $car)
+                @php
+                    $statusStyles = match ($car->status) {
+                        'available' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                        'rented' => 'bg-amber-50 text-amber-700 border-amber-200',
+                        default => 'bg-slate-100 text-slate-700 border-slate-300',
+                    };
+                    $statusLabels = [
+                        'available' => 'Available',
+                        'rented' => 'Rented',
+                        'maintenance' => 'Maintenance',
+                    ];
+                    $hasPhoto = $car->image_path && file_exists(public_path($car->image_path));
+                @endphp
+                <div class="p-4 space-y-3">
+                    <div class="flex items-start gap-3.5">
+                        @if ($hasPhoto)
+                            <img src="{{ asset($car->image_path) }}" alt="{{ $car->brand }} {{ $car->model }}"
+                                 class="w-24 h-16 object-cover rounded-xl border border-slate-200 bg-slate-100 shrink-0">
+                        @else
+                            <div class="w-24 h-16 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-400 shrink-0">
+                                <span class="text-[10px] font-medium">No Foto</span>
+                            </div>
+                        @endif
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <a href="{{ route('cars.show', $car) }}" class="font-bold text-slate-900 hover:text-indigo-600 text-sm leading-snug truncate">
+                                    {{ $car->brand }} {{ $car->model }}
+                                </a>
+                                <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border {{ $statusStyles }}">
+                                    {{ $statusLabels[$car->status] ?? ucfirst($car->status) }}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                {{ $car->category?->name ?? '—' }} • {{ $car->year }} • {{ $car->transmission }} • {{ $car->seats }} Kursi
+                            </p>
+                            <div class="mt-1.5 flex items-center justify-between gap-2">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono text-[11px] font-semibold text-slate-800">
+                                    {{ $car->plate_number }}
+                                </span>
+                                <span class="font-bold text-sm text-indigo-700">
+                                    Rp {{ number_format((float) $car->price_per_day, 0, ',', '.') }}<span class="text-[11px] font-normal text-slate-500">/hari</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+                        <a href="{{ route('cars.show', $car) }}"
+                           class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                            Detail
+                        </a>
+
+                        @permission('cars.update')
+                            <a href="{{ route('cars.edit', $car) }}"
+                               class="inline-flex items-center px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-semibold transition">
+                                Edit
+                            </a>
+                        @endpermission
+
+                        @permission('cars.delete')
+                            <form method="POST" action="{{ route('cars.destroy', $car) }}"
+                                  onsubmit="return confirm('Yakin ingin menghapus unit {{ addslashes($car->brand . ' ' . $car->model . ' (' . $car->plate_number . ')') }}?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="inline-flex items-center px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-xs font-semibold transition">
+                                    Hapus
+                                </button>
+                            </form>
+                        @endpermission
+                    </div>
+                </div>
+            @empty
+                <div class="p-8 text-center text-sm text-slate-500">
+                    Tidak ada data armada mobil yang sesuai dengan filter saat ini.
+                </div>
+            @endforelse
+        </div>
+
+        <!-- Desktop Table (lg+) -->
+        <div class="hidden lg:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">

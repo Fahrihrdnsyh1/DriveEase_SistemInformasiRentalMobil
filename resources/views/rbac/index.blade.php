@@ -24,9 +24,63 @@
         </a>
     </div>
 
-    <!-- Roles Table -->
+    <!-- Roles Table (Desktop) & Cards (Mobile) -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Mobile Card View (< md) -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse ($roles as $role)
+                <div class="p-4 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-slate-900 text-sm">{{ $role->name }}</span>
+                            @if ($role->isSuperAdmin())
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50 border border-amber-200 text-amber-800">
+                                    Protected
+                                </span>
+                            @endif
+                        </div>
+                        <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $role->permissions_count === $totalPermissions ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-50 text-emerald-700 border border-emerald-200' }}">
+                            {{ $role->permissions_count }} / {{ $totalPermissions }} izin
+                        </span>
+                    </div>
+                    @if ($role->description)
+                        <p class="text-xs text-slate-600">{{ $role->description }}</p>
+                    @endif
+                    <p class="text-xs text-slate-500">Digunakan oleh <strong>{{ $role->users_count }} user</strong></p>
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+                        <a href="{{ route('rbac.permissions', $role) }}"
+                           class="inline-flex items-center px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                            Atur Hak Akses
+                        </a>
+                        <a href="{{ route('rbac.edit', $role) }}"
+                           class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                            Edit
+                        </a>
+                        @if ($role->isSuperAdmin())
+                            <button type="button" disabled
+                                    class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-100 text-slate-400 text-xs font-semibold cursor-not-allowed">
+                                Terkunci
+                            </button>
+                        @else
+                            <form method="POST" action="{{ route('rbac.destroy', $role) }}"
+                                  onsubmit="return confirm('Yakin ingin menghapus role {{ $role->name }}?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="inline-flex items-center px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-600 text-red-700 hover:text-white text-xs font-semibold transition">
+                                    Hapus
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                </div>
+            @empty
+                <div class="p-8 text-center text-sm text-slate-500">Belum ada data role.</div>
+            @endforelse
+        </div>
+
+        <!-- Desktop & Tablet Table (md+) -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">

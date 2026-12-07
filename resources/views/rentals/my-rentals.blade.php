@@ -26,11 +26,11 @@
         </div>
     </div>
 
-    <div class="flex items-center justify-between gap-3">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <h2 class="text-base font-bold text-slate-900">Daftar Transaksi Anda</h2>
         @permission('cars.read')
             <a href="{{ route('catalog.index') }}"
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
                 + Pesan Mobil Lainnya
             </a>
         @endpermission
@@ -54,7 +54,7 @@
                     $hasProof = $rental->payment_proof && file_exists(public_path($rental->payment_proof));
                 @endphp
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
                         <div class="flex flex-wrap items-center gap-2.5">
                             <span class="font-mono text-sm font-bold text-slate-900">{{ $rental->booking_code }}</span>
                             <span class="text-xs text-slate-400">•</span>
@@ -65,9 +65,9 @@
                         </span>
                     </div>
 
-                    <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
                         <!-- Car & Dates -->
-                        <div class="lg:col-span-5 space-y-2">
+                        <div class="md:col-span-2 lg:col-span-5 space-y-2">
                             <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">
                                 {{ $rental->car?->category?->name ?? 'Mobil' }}
                             </p>
@@ -97,7 +97,7 @@
                         </div>
 
                         <!-- Cost Summary -->
-                        <div class="lg:col-span-3 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-1.5 text-xs">
+                        <div class="md:col-span-1 lg:col-span-3 bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-1.5 text-xs">
                             <div class="flex justify-between text-slate-600">
                                 <span>Biaya Sewa</span>
                                 <span class="font-semibold text-slate-900">Rp {{ number_format((float) $rental->total_price, 0, ',', '.') }}</span>
@@ -115,7 +115,7 @@
                         </div>
 
                         <!-- Payment Proof & Actions -->
-                        <div class="lg:col-span-4 space-y-3">
+                        <div class="md:col-span-1 lg:col-span-4 space-y-3">
                             <div class="rounded-xl border border-slate-200 p-3.5 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-semibold text-slate-700">Bukti Pembayaran</span>
